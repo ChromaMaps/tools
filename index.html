@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChromaMaps tools</title>
+<meta name="claude:search" content="A hub home page listing a set of field apps and browser tools for geoscience work. Visitors filter or search cards for each tool and open it or view its source. Dark slate hero with a hexagon mesh pattern, copper accents and a card grid. Similar to a product portfolio or app launcher page.">
+<meta name="description" content="ChromaMaps builds field apps and browser tools for geohazard, pipeline and subsurface work: offline maps, slope inspection, water wells, core logging and more.">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+  --slate:#1f2d3a;--slate-2:#273847;--slate-3:#33475a;
+  --cream:#f3ebe4;--paper:#fbfaf7;--ink:#1b2420;--muted:#5c6862;--line:#e3ddd4;
+  --copper:#b4532c;--copper-soft:#e08a6a;--card:#ffffff;
+  --radius:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#141c23;--ink:#e9e4de;--muted:#a6b0aa;--line:#2b3843;--card:#1a242d;--copper:#e8a184}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+a{color:var(--copper)}
+.wrap{max-width:68rem;margin:0 auto;padding:0 24px}
+
+/* Hero */
+.hero{position:relative;background:var(--slate);color:var(--cream);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;opacity:.09;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='97' viewBox='0 0 84 97'%3E%3Cpath d='M42 2 80 24v48L42 94 4 72V24Z M42 2 34 50 4 24 M34 50 80 72 M34 50 42 94' fill='none' stroke='%23f3ebe4' stroke-width='1.4'/%3E%3C/svg%3E");
+  background-size:84px 97px;-webkit-mask-image:linear-gradient(100deg,transparent 30%,#000 85%);mask-image:linear-gradient(100deg,transparent 30%,#000 85%)}
+.nav{position:relative;display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.brand{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;font-weight:700;font-size:19px;letter-spacing:.01em}
+.brand img{width:38px;height:38px;border-radius:10px}
+.nav-links{display:flex;gap:22px;font-size:15px}
+.nav-links a{color:#c9c2bb;text-decoration:none}
+.nav-links a:hover{color:var(--cream)}
+.hero-body{position:relative;padding:56px 0 72px;max-width:40rem}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--copper-soft);margin:0 0 14px}
+.hero h1{font-size:clamp(2.1rem,4.6vw,3.2rem);line-height:1.08;margin:0 0 18px;letter-spacing:-.02em;font-weight:750}
+.hero p{font-size:18px;color:#cfc8c1;margin:0}
+.stats{display:flex;gap:36px;margin-top:36px;font-size:14px;color:#a9b4bd}
+.stats b{display:block;font-size:24px;color:var(--cream);font-weight:700}
+
+/* Filter bar */
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.chip:hover{color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--slate);border-color:var(--slate);color:var(--cream)}
+.search{font:inherit;font-size:14px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:min(16rem,100%)}
+.search:focus,.chip:focus-visible,.btn:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+
+/* Sections */
+section{padding:44px 0 8px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:18px}
+.sec-head h2{margin:0;font-size:22px;letter-spacing:-.01em}
+.sec-head p{margin:0;color:var(--muted);font-size:15px}
+
+/* Featured */
+.feature{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.feature>img{width:84px;height:84px;border-radius:20px}
+.feature h3{margin:0 0 4px;font-size:22px}
+.feature p{margin:0;color:var(--muted)}
+.feature .actions{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+
+/* Grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:16px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:border-color .15s,transform .15s,box-shadow .15s}
+.card:hover{border-color:color-mix(in srgb,var(--copper) 45%,var(--line));transform:translateY(-2px);box-shadow:0 10px 24px -16px rgba(20,30,40,.35)}
+.card-top{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.glyph{flex:none;width:46px;height:46px;border-radius:12px;background:var(--slate);display:grid;place-items:center}
+.glyph img{width:26px;height:26px}
+.glyph svg{width:26px;height:26px;fill:none;stroke:var(--cream);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.glyph svg .acc{fill:var(--copper-soft);stroke:none}
+.card h3{margin:0;font-size:18px}
+.kind{font-size:12.5px;color:var(--muted)}
+.card p{margin:0 0 16px;color:var(--muted);font-size:15px;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tag{font-size:12px;padding:2px 9px;border-radius:6px;background:color-mix(in srgb,var(--slate) 8%,transparent);color:var(--muted)}
+@media (prefers-color-scheme:dark){.tag{background:#22303b}}
+.row{display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:600;padding:8px 16px;border-radius:9px;text-decoration:none;border:1px solid transparent;white-space:nowrap}
+.btn-primary{background:var(--copper);color:#fff}
+@media (prefers-color-scheme:dark){.btn-primary{background:#c8643a}}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-ghost{border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--muted)}
+.btn-off{border-color:var(--line);color:var(--muted);cursor:default}
+.btn svg{width:15px;height:15px;fill:currentColor}
+.status{margin-left:auto;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.dot{width:7px;height:7px;border-radius:50%;background:#5aa36b}
+.dot.dev{background:#d3a23c}
+.empty{display:none;color:var(--muted);padding:24px 0}
+.hidden{display:none!important}
+
+footer{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);font-size:14.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:inherit}
+
+@media (max-width:640px){
+  .nav-links{display:none}
+  .hero-body{padding:32px 0 48px}
+  .feature{grid-template-columns:1fr;text-align:left}
+  .feature .actions{flex-direction:row}
+  .stats{gap:24px}
+  .search{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="https://chromamaps.github.io/"><img src="icons/chromamaps.png" alt="">ChromaMaps</a>
+      <div class="nav-links" id="nav"></div>
+    </nav>
+    <div class="hero-body">
+      <p class="eyebrow">Field tools for geoscience</p>
+      <h1>Built in the field, for the field.</h1>
+      <p>Apps and browser tools for geohazard inspection, pipeline sites, water wells and core logging. Most run straight in your browser, with nothing to install, and your data stays on your device.</p>
+      <div class="stats">
+        <div><b id="n-tools">0</b>tools</div>
+        <div><b>Offline</b>first</div>
+        <div><b>No</b>sign-up</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="chips" id="chips" role="group" aria-label="Filter tools"></div>
+    <input class="search" type="search" placeholder="Search tools" aria-label="Search tools">
+  </div>
+</div>
+
+<main class="wrap">
+  <div id="list"></div>
+  <p class="empty" id="empty">No tools match that search.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> ChromaMaps</span>
+    <span><a href="https://chromamaps.github.io/privacy.html">Privacy policy</a> · <a href="mailto:chromamaps.support@gmail.com">chromamaps.support@gmail.com</a> · <a href="https://github.com/ChromaMaps">GitHub</a></span>
+  </div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const list=document.getElementById('list'),chipsEl=document.getElementById('chips'),nav=document.getElementById('nav'),search=document.querySelector('.search');
+let filter='all',items=[];
+function actions(t){
+  let a='';
+  if(t.url)a+=`<a class="btn btn-primary" href="${esc(t.url)}">Open</a>`;
+  else if(t.featured&&t.statusText)a+=`<span class="btn btn-off">${esc(t.statusText)}</span>`;
+  else if(!t.repo)a+=`<span class="btn btn-off">Coming later</span>`;
+  if(t.repo)a+=`<a class="btn btn-ghost" href="${esc(t.repo)}">Source</a>`;
+  (t.links||[]).forEach(l=>a+=`<a class="btn btn-ghost" href="${esc(l.url)}">${esc(l.label)}</a>`);
+  return a;
+}
+function attrs(t){return `data-cat="${esc((t.filters||[]).join(' '))}" data-q="${esc([t.name,t.kind,t.keywords,(t.tags||[]).join(' ')].join(' ').toLowerCase())}"`}
+function card(t){
+  const st=t.status&&t.status!=='live'?`<span class="status"><span class="dot dev"></span>${esc(t.statusText||'In development')}</span>`:'';
+  const tags=(t.tags||[]).length?`<div class="tags">${t.tags.map(g=>`<span class="tag">${esc(g)}</span>`).join('')}</div>`:'';
+  return `<article class="card item" ${attrs(t)}><div class="card-top"><div class="glyph"><img src="${esc(t.icon||'icons/default.svg')}" alt=""></div><div><h3>${esc(t.name)}</h3><div class="kind">${esc(t.kind)}</div></div></div><p>${esc(t.description)}</p>${tags}<div class="row">${actions(t)}${st}</div></article>`;
+}
+function feature(t){
+  return `<article class="feature item" ${attrs(t)}><img src="${esc(t.icon||'icons/default.svg')}" alt="${esc(t.name)} icon"><div><h3>${esc(t.name)}</h3><p>${esc(t.description)}</p></div><div class="actions">${actions(t)}</div></article>`;
+}
+function render(d){
+  chipsEl.innerHTML=[{id:'all',label:'All'},...d.filters].map(f=>`<button class="chip" data-f="${esc(f.id)}" aria-pressed="${f.id==='all'}">${esc(f.label)}</button>`).join('');
+  nav.innerHTML=d.sections.map(s=>`<a href="#${esc(s.id)}">${esc(s.title)}</a>`).join('')+'<a href="https://github.com/ChromaMaps">GitHub</a>';
+  list.innerHTML=d.sections.map(s=>{
+    const ts=d.tools.filter(t=>t.section===s.id&&!t.hidden);
+    if(!ts.length)return '';
+    const f=ts.filter(t=>t.featured),r=ts.filter(t=>!t.featured);
+    return `<section id="${esc(s.id)}"><div class="sec-head"><h2>${esc(s.title)}</h2><p>${esc(s.note)}</p></div>${f.map(feature).join('')}${r.length?`<div class="grid"${f.length?' style="margin-top:16px"':''}>${r.map(card).join('')}</div>`:''}</section>`;
+  }).join('');
+  items=[...list.querySelectorAll('.item')];
+  document.getElementById('n-tools').textContent=items.length;
+  chipsEl.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{filter=c.dataset.f;chipsEl.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));apply()}));
+}
+function apply(){
+  const q=search.value.trim().toLowerCase();let shown=0;
+  items.forEach(el=>{
+    const okF=filter==='all'||(' '+el.dataset.cat+' ').includes(' '+filter+' ');
+    const text=el.dataset.q+' '+el.textContent.toLowerCase();
+    const on=okF&&(!q||q.split(/\s+/).every(w=>text.includes(w)));
+    el.classList.toggle('hidden',!on);if(on)shown++;
+  });
+  list.querySelectorAll('section').forEach(s=>s.classList.toggle('hidden',!s.querySelector('.item:not(.hidden)')));
+  document.getElementById('empty').style.display=shown?'none':'block';
+}
+search.addEventListener('input',apply);
+document.getElementById('yr').textContent=new Date().getFullYear();
+fetch('tools.json',{cache:'no-cache'}).then(r=>r.json()).then(render).catch(()=>{list.innerHTML='<p class="empty" style="display:block">Could not load tools.json.</p>'});
+}
+</script>
+</body>
+</html>

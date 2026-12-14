@@ -1,0 +1,111 @@
+{
+  "filters": [
+    { "id": "field", "label": "Field & geohazard" },
+    { "id": "subsurface", "label": "Subsurface" },
+    { "id": "training", "label": "Training" },
+    { "id": "android", "label": "Android" }
+  ],
+  "sections": [
+    { "id": "apps", "title": "Apps", "note": "Android, offline" },
+    { "id": "tools", "title": "Web tools", "note": "Open in any browser" },
+    { "id": "sims", "title": "Simulators", "note": "Hands-on training in 3D" }
+  ],
+  "tools": [
+    {
+      "name": "ChromaMaps",
+      "section": "apps",
+      "featured": true,
+      "kind": "Android · offline field maps",
+      "description": "Offline field maps for Android. Put your georeferenced PDF and GeoPDF maps on your phone and see where you are, with or without signal. Add placemarks with photos and notes, record GPS tracks, make your own maps and turn your work into a PDF field report.",
+      "filters": ["field", "android"],
+      "keywords": "offline maps pdf geopdf gps placemarks tracks reports avenza",
+      "icon": "icons/chromamaps.png",
+      "status": "soon",
+      "statusText": "Google Play soon",
+      "links": [{ "label": "Privacy policy", "url": "https://chromamaps.github.io/privacy.html" }]
+    },
+    {
+      "name": "ClickScan",
+      "section": "apps",
+      "kind": "Android · document scanner",
+      "description": "Scan notes, documents and receipts into clean, searchable PDFs, then send them to email or OneDrive.",
+      "filters": ["android"],
+      "keywords": "scanner documents receipts pdf ocr camscanner",
+      "icon": "icons/clickscan.svg",
+      "status": "dev",
+      "statusText": "Personal build",
+      "repo": "https://github.com/ChromaMaps/clickscan"
+    },
+    {
+      "name": "Picto",
+      "section": "apps",
+      "kind": "Android · site camera",
+      "description": "A field camera for site photos: stamped images, project folders and a photo log that is ready for the report.",
+      "filters": ["field", "android"],
+      "keywords": "sitecam camera site photos stamped photo log",
+      "icon": "icons/picto.svg",
+      "status": "dev",
+      "statusText": "In development"
+    },
+    {
+      "name": "Chroma",
+      "section": "tools",
+      "kind": "Geohazard sites & monitoring",
+      "description": "Track geohazard sites, inspections and slope instruments (SI, SAA, VWP and standpipe) in one place.",
+      "tags": ["Inspections", "Instrumentation", "Single file"],
+      "filters": ["field"],
+      "keywords": "geohazard sites inspections instrumentation si saa vwp standpipe monitoring",
+      "icon": "icons/chroma.svg",
+      "url": "https://chromamaps.github.io/chroma-geohazard/",
+      "repo": "https://github.com/ChromaMaps/chroma-geohazard"
+    },
+    {
+      "name": "Slope Walk",
+      "section": "tools",
+      "kind": "LiDAR slope inspection",
+      "description": "Walk, drive and fly over LiDAR terrain to practise slope inspections. Load your own GeoTIFFs and site KMZ.",
+      "tags": ["LiDAR", "3D", "Phone & laptop"],
+      "filters": ["field", "training"],
+      "keywords": "slopewalk lidar dem geotiff inspection kmz terrain fly drive",
+      "icon": "icons/slopewalk.svg",
+      "url": "https://chromamaps.github.io/slopewalk/",
+      "repo": "https://github.com/ChromaMaps/slopewalk"
+    },
+    {
+      "name": "WaterWell",
+      "section": "tools",
+      "kind": "Wells & cross-sections",
+      "description": "Pull Alberta water wells and lithology logs live, add your own boreholes, and build cross-sections with a fitted bedrock line.",
+      "tags": ["Alberta", "Cross-sections", "3D view"],
+      "filters": ["subsurface"],
+      "keywords": "water well strata alberta awwid cross-section bedrock lithology boreholes ags",
+      "icon": "icons/waterwell.svg",
+      "url": "https://chromamaps.github.io/waterwell/",
+      "repo": "https://github.com/ChromaMaps/waterwell"
+    },
+    {
+      "name": "Core Shack 3D",
+      "section": "sims",
+      "kind": "Oil sands core logging",
+      "description": "Log oil sands core on a 3D bench: cut liners, scrape slabs, pick facies and line up wireline geophysics.",
+      "tags": ["Core logging", "LAS / gINT", "3D"],
+      "filters": ["subsurface", "training"],
+      "keywords": "oil sands core logging facies suncor syncrude las geophysics gint openground",
+      "icon": "icons/core-shack-3d.svg",
+      "url": "https://chromamaps.github.io/core-shack-3d/",
+      "repo": "https://github.com/ChromaMaps/core-shack-3d"
+    },
+    {
+      "name": "Hitch Spotter",
+      "section": "sims",
+      "kind": "Truck & trailer hookup",
+      "description": "Spot a truck back to a trailer with hand signals, drive it from the cab, then hook up in the right order.",
+      "tags": ["Safety training", "Webcam", "Offline copy"],
+      "filters": ["training"],
+      "keywords": "truck trailer backing hookup spotter hand signals webcam safety",
+      "icon": "icons/hitch-spotter.svg",
+      "url": "https://chromamaps.github.io/hitch-spotter/",
+      "repo": "https://github.com/ChromaMaps/hitch-spotter"
+    }
+  ]
+}
