@@ -68,7 +68,7 @@
       "filters": ["field", "training"],
       "keywords": "slopewalk lidar dem geotiff inspection kmz terrain fly drive",
       "icon": "icons/slopewalk.svg",
-      "url": "https://chromamaps.github.io/slopewalk/",
+      "url": "https://chromamaps.github.io/slopewalk/dev.html",
       "repo": "https://github.com/ChromaMaps/slopewalk"
     },
     {
