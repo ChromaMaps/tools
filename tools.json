@@ -57,52 +57,6 @@
       ]
     },
     {
-      "name": "ClickScan",
-      "section": "apps",
-      "kind": "Android · document scanner",
-      "description": "Scan notes, documents and receipts into clean, searchable PDFs, then send them to email or OneDrive.",
-      "filters": [
-        "android"
-      ],
-      "keywords": "scanner documents receipts pdf ocr camscanner",
-      "icon": "icons/clickscan.svg",
-      "status": "dev",
-      "statusText": "Personal build",
-      "repo": "https://github.com/ChromaMaps/clickscan"
-    },
-    {
-      "name": "Picto",
-      "section": "apps",
-      "kind": "Android · site camera",
-      "description": "A field camera for site photos: stamped images, project folders and a photo log that is ready for the report.",
-      "filters": [
-        "field",
-        "android"
-      ],
-      "keywords": "sitecam camera site photos stamped photo log",
-      "icon": "icons/picto.svg",
-      "status": "dev",
-      "statusText": "In development"
-    },
-    {
-      "name": "Chroma",
-      "section": "tools",
-      "kind": "Geohazard sites & monitoring",
-      "description": "Track geohazard sites, inspections and slope instruments (SI, SAA, VWP and standpipe) in one place.",
-      "tags": [
-        "Inspections",
-        "Instrumentation",
-        "Single file"
-      ],
-      "filters": [
-        "field"
-      ],
-      "keywords": "geohazard sites inspections instrumentation si saa vwp standpipe monitoring",
-      "icon": "icons/chroma.svg",
-      "url": "https://chromamaps.github.io/chroma-geohazard/",
-      "repo": "https://github.com/ChromaMaps/chroma-geohazard"
-    },
-    {
       "name": "Slope Walk",
       "section": "tools",
       "kind": "LiDAR slope inspection",
@@ -158,25 +112,6 @@
       "statusText": "In development",
       "url": "https://chromamaps.github.io/terraform/dev.html",
       "repo": "https://github.com/ChromaMaps/terraform"
-    },
-    {
-      "name": "Core Shack 3D",
-      "section": "sims",
-      "kind": "Oil sands core logging",
-      "description": "Log oil sands core on a 3D bench: cut liners, scrape slabs, pick facies and line up wireline geophysics.",
-      "tags": [
-        "Core logging",
-        "LAS / gINT",
-        "3D"
-      ],
-      "filters": [
-        "subsurface",
-        "training"
-      ],
-      "keywords": "oil sands core logging facies suncor syncrude las geophysics gint openground",
-      "icon": "icons/core-shack-3d.svg",
-      "url": "https://chromamaps.github.io/core-shack-3d/",
-      "repo": "https://github.com/ChromaMaps/core-shack-3d"
     },
     {
       "name": "Hitch Spotter",
