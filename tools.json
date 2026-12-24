@@ -114,6 +114,26 @@
       "repo": "https://github.com/ChromaMaps/terraform"
     },
     {
+      "name": "Pipelines",
+      "section": "tools",
+      "kind": "Alberta pipeline map",
+      "description": "Search Alberta pipelines by licence, land location or operator, trace a connected line with its chainage, and check a work area before digging.",
+      "tags": [
+        "Alberta",
+        "AER data",
+        "KP"
+      ],
+      "filters": [
+        "field"
+      ],
+      "keywords": "pipeline aer licence lsd operator kp chainage ground disturbance locate geodesk",
+      "icon": "icons/pipelines.svg",
+      "status": "dev",
+      "statusText": "In development",
+      "url": "https://chromamaps.github.io/pipelines/",
+      "repo": "https://github.com/ChromaMaps/pipelines"
+    },
+    {
       "name": "Hitch Spotter",
       "section": "sims",
       "kind": "Truck & trailer hookup",
